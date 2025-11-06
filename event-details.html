@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Details</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-left">
+      <div class="brand">
+        <div class="logo-mark">
+          <img src="https://media.licdn.com/dms/image/v2/D4D03AQHHJdE76yKw7w/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1679454297610?e=2147483647&v=beta&t=JOP0r0dxfwqL-S0tit5XhjGlrR0JP6cYXxvzih_5KyQ" alt="clg-logo">
+        </div>
+        <span class="brand-text">  A G M Rural College of Engineering and Technology</span>
+      </div>
+    </div>
+    <nav class="nav-center">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn primary">Register</button>
+    </div>
+  </header>
+
+  <div class="header">
+    <h1>Event Details</h1>
+    <a href="events.html" class="btn">← Back to Events</a>
+  </div>
+
+  <section class="event-detail">
+    <h2 id="event-title">Event Title</h2>
+    <p id="event-description">Event description goes here...</p>
+    <p><strong>Date:</strong> 25th Sept 2025</p>
+    <p><strong>Venue:</strong> Main Auditorium</p>
+
+    <button class="btn register-btn">Register Now</button>
+  </section>
+
+  <script>
+    // get event from URL
+    const params = new URLSearchParams(window.location.search);
+    const event = params.get("event");
+
+    const details = {
+      hackathon: {
+        title: "Web Development Hackathon",
+        description: "24-hour coding challenge to build innovative solutions."
+      },
+      writing: {
+        title: "Creative Writing",
+        description: "Showcase your storytelling and creative writing skills."
+      },
+      valorant: {
+        title: "Valorant Tournament",
+        description: "Competitive gaming event with exciting matches."
+      },
+      dance: {
+        title: "Dance Competition",
+        description: "Cultural event to showcase dance talents."
+      }
+    };
+
+    if (event && details[event]) {
+      document.getElementById("event-title").textContent = details[event].title;
+      document.getElementById("event-description").textContent = details[event].description;
+    }
+  </script>
+</body>
+</html>

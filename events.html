@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- NAVBAR -->
+  <header class="nav">
+    <div class="nav-left">
+      <div class="brand">
+        <div class="logo-mark">
+          <img src="https://media.licdn.com/dms/image/v2/D4D03AQHHJdE76yKw7w/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1679454297610?e=2147483647&v=beta&t=JOP0r0dxfwqL-S0tit5XhjGlrR0JP6cYXxvzih_5KyQ" alt="clg-logo">
+        </div>
+        <span class="brand-text">  A G M Rural College of Engineering and Technology</span>
+      </div>
+    </div>
+    <nav class="nav-center">
+      <a href="#about">About</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#speakers">Speakers</a>
+      <a href="#tickets">Tickets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="btn primary">Register</button>
+    </div>
+  </header>
+  
+  <div class="header">
+    <h1>Conference Events</h1>
+    <a href="index.html" class="btn">← Back to Home</a>
+  </div>
+
+  <!-- Category Buttons -->
+  <section class="filter-section">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn" data-category="technical">Technical</button>
+    <button class="filter-btn" data-category="nontechnical">Non-Technical</button>
+    <button class="filter-btn" data-category="gaming">Gaming</button>
+    <button class="filter-btn" data-category="cultural">Cultural</button>
+  </section>
+
+  <!-- Events List -->
+  <section class="events-list">
+    <div class="event-card" data-category="technical">
+      <h3>Web Development Hackathon</h3>
+      <p>24-hour coding challenge to build innovative web apps.</p>
+      <a href="event-details.html?event=hackathon" class="btn">View Details</a>
+    </div>
+
+    <div class="event-card" data-category="technical">
+      <h3>AI Workshop</h3>
+      <p>Learn the fundamentals of Artificial Intelligence.</p>
+      <a href="event-details.html?event=aiworkshop" class="btn">View Details</a>
+    </div>
+
+    <div class="event-card" data-category="nontechnical">
+      <h3>Creative Writing</h3>
+      <p>Showcase your storytelling and writing skills.</p>
+      <a href="event-details.html?event=writing" class="btn">View Details</a>
+    </div>
+
+    <div class="event-card" data-category="gaming">
+      <h3>Valorant Tournament</h3>
+      <p>Esports battle featuring top gamers.</p>
+      <a href="event-details.html?event=valorant" class="btn">View Details</a>
+    </div>
+
+    <div class="event-card" data-category="cultural">
+      <h3>Dance Competition</h3>
+      <p>Groove to the beats and showcase your talent.</p>
+      <a href="event-details.html?event=dance" class="btn">View Details</a>
+    </div>
+  </section>
+
+  <!-- JS File -->
+  <!--Select filter buttons and event cards-->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const filterButtons = document.querySelectorAll(".filter-btn");
+        const eventCards = document.querySelectorAll(".event-card");
+
+        filterButtons.forEach(button => {
+            button.addEventListener("click", () => {
+                const category = button.dataset.category;
+
+                // remove active class
+                filterButtons.forEach(btn => btn.classList.remove("active"));
+                button.classList.add("active");
+
+                // filter cards
+                eventCards.forEach(card => {
+                    if (category === "all" || card.dataset.category === category) {
+                        card.style.display = "block";
+                        card.style.opacity = "1";
+                    } else {
+                        card.style.display = "none";
+                        card.style.opacity = "0";
+                    }
+                });
+            });
+        });
+    });
+
+  </script>
+</body>
+</html>
