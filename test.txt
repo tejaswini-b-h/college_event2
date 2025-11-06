@@ -1,0 +1,3 @@
+This is the new line in test.txt folder
+new line added
+new line added again
